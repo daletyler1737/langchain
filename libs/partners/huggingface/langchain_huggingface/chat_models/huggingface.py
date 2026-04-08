@@ -1188,7 +1188,10 @@ class ChatHuggingFace(BaseChatModel):
                     "schema": schema,
                 },
             )
-            output_parser = JsonOutputParser()  # type: ignore[arg-type]
+            if is_pydantic_schema:
+                output_parser = JsonOutputParser(pydantic_object=schema)
+            else:
+                output_parser = JsonOutputParser()  # type: ignore[arg-type]
         elif method == "json_mode":
             llm = self.bind(
                 response_format={"type": "json_object"},
@@ -1197,7 +1200,10 @@ class ChatHuggingFace(BaseChatModel):
                     "schema": schema,
                 },
             )
-            output_parser = JsonOutputParser()  # type: ignore[arg-type]
+            if is_pydantic_schema:
+                output_parser = JsonOutputParser(pydantic_object=schema)
+            else:
+                output_parser = JsonOutputParser()  # type: ignore[arg-type]
         else:
             msg = (
                 f"Unrecognized method argument. Expected one of 'function_calling' or "
